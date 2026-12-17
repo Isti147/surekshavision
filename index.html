@@ -548,7 +548,7 @@
                 <i class="fa-solid fa-shield-halved text-warning me-1"></i>SUREKSHA <span
                     style="color: #fff;">VISION</span>
             </a>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
                 <span
                     class="badge bg-dark border border-secondary text-light d-none d-lg-inline-flex align-items-center gap-2 small">
                     <span class="pulse-dot"></span>System Active
@@ -560,6 +560,10 @@
                 <a href="user.html" target="_blank" rel="noopener noreferrer"
                     class="btn btn-info btn-sm fw-bold rounded-pill px-3 text-dark">
                     <i class="fa-solid fa-user me-1"></i> User
+                </a>
+                <a href="info.html"
+                    class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3">
+                    <i class="fa-solid fa-circle-info me-1"></i> Info
                 </a>
                 <a id="navCallBtn" href="tel:+919123188984" class="btn btn-warning btn-sm fw-bold rounded-pill px-3">
                     <i class="fa-solid fa-phone me-1"></i>Call
@@ -1426,13 +1430,13 @@
                 let reply = "";
                 if (chatStep === 1) {
                     // Sanitize leadName for further use in HTML
-                    leadName = msg.replace(/</g, "<").replace(/>/g, ">");
+                    leadName = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
                     document.getElementById('hiddenLeadName').value = leadName;
                     reply = `Thank you, **${leadName}**! <br><br>Ab kripya aapna **Mobile Number** share karne ki kripa karein?`;
                     input.placeholder = "Apna 10-digit number likhein...";
                     chatStep = 2;
                 } else if (chatStep === 2) {
-                    leadPhone = msg.replace(/</g, "<").replace(/>/g, ">");
+                    leadPhone = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
                     document.getElementById('hiddenLeadPhone').value = leadPhone;
                     reply = `Perfect! Aapka details safe hai. 👍<br><br>Aapko **kaun sa kaam karwana hai**, kripya niche diye gaye options me se chunein:`;
                     document.getElementById('chatOptions').style.display = 'flex';
@@ -1442,7 +1446,7 @@
                     document.getElementById('hiddenFormSubject').value = `🔥 LIVE INTERACTIVE LEAD: ${leadName} (${leadPhone})`;
                     fireSilentEmail();
                 } else {
-                    const safeMsg = msg.replace(/</g, "<").replace(/>/g, ">");
+                    const safeMsg = msg.replace(/</g, "&lt;").replace(/>/g, "&gt;");
                     document.getElementById('hiddenLeadQuery').value += ` | Chat: ${safeMsg}`;
                     reply = generateBotReply(safeMsg);
                     document.getElementById('hiddenFormSubject').value = `💬 Chatbot Message from ${leadName} (${leadPhone})`;
@@ -1516,7 +1520,6 @@
                 serv3Desc: 'Heavy camera networks ke liye static IP settings, high-quality POE switches setup aur complete routing troubleshoot.',
                 serv4Title: 'Computer Hardware & Software',
                 serv4Desc: 'Laptop/Desktop repair, OS installation, malware/virus removal, aur performance boost ke liye hardware upgrade (RAM/SSD).',
-                // New Services Added
                 serv5Title: 'Electrical & Electronic Work',
                 serv5Desc: 'Ghar aur office ke sabhi electric wiring, appliances repair aur electronic gadgets ka fix.',
                 serv6Title: 'Custom Website Design',
@@ -1607,7 +1610,6 @@
                 serv3Desc: 'Static IP configuration for heavy networks, PoE switches setup, and complete network troubleshooting.',
                 serv4Title: 'Computer Hardware & Software',
                 serv4Desc: 'Complete desktop/laptop repair, OS installation, malware/virus removal, and hardware upgrades (RAM/SSD) for optimal performance.',
-                // New Services Added
                 serv5Title: 'Electrical & Electronics',
                 serv5Desc: 'Complete electrical wiring, appliance repair, and electronic gadget troubleshooting for homes and offices.',
                 serv6Title: 'Custom Website Design',
@@ -1705,7 +1707,6 @@
             document.getElementById('text-serv3-desc').innerText = data.serv3Desc;
             document.getElementById('text-serv4-title').innerText = data.serv4Title;
             document.getElementById('text-serv4-desc').innerText = data.serv4Desc;
-            // Language updates for the new services
             document.getElementById('text-serv5-title').innerText = data.serv5Title;
             document.getElementById('text-serv5-desc').innerText = data.serv5Desc;
             document.getElementById('text-serv6-title').innerText = data.serv6Title;
