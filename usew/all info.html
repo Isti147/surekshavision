@@ -1,1 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUREKSHA VISION — CCTV & NOC Multi-Site Master Tracker</title>
+<style>
+  :root {
+    --navy-950: #060e20;
+    --navy-900: #0b1938;
+    --navy-800: #102554;
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+    --gold-300: #fde68a;
+    --gold-400: #facc15;
+    --gold-500: #d4af37;
+    --gold-600: #b8860b;
+    --bg: #eef2f8;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
+  /* ================= LOGIN SCREEN (METALLIC NAVY & GOLD) ================= */
+  #loginScreen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.24) 0%, transparent 42%),
+      linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 48%, var(--navy-800) 100%);
+  }
+  #loginScreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 38px 38px;
+    pointer-events: none;
+  }
+  .login-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 890px;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.35);
+    animation: fadeSlideUp 0.45s ease-out;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .login-brand {
+    background:
+      radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.18) 0%, transparent 48%),
+      linear-gradient(165deg, #07122a 0%, #0d214f 60%, #091633 100%);
+    padding: 38px 34px;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(212, 175, 55, 0.25);
+    position: relative;
+  }
+  .brand-emblem {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.04));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(253, 230, 138, 0.3);
+    margin-bottom: 18px;
+  }
+  .brand-title {
+    font-size: 1.95rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff3c4 0%, #f5d061 40%, #d4af37 72%, #b4831d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+  }
+  .brand-divider {
+    width: 58px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold-300), var(--gold-500), transparent);
+    margin: 12px 0 12px;
+  }
+  .brand-sub {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .brand-features { display: flex; flex-direction: column; gap: 12px; }
+  .bf-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+  }
+  .bf-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fde68a;
+  }
+  .brand-foot {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-foot strong { color: #f5d061; font-weight: 700; letter-spacing: 0.04em; }
+
+  .login-card {
+    background: #ffffff;
+    padding: 38px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .enc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .enc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+  .login-card h2 {
+    color: var(--navy-900);
+    font-size: 1.48rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .login-card p.login-lead {
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin-bottom: 22px;
+  }
+  .login-err {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: none;
+    line-height: 1.4;
+  }
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input-wrap .field-icon {
+    position: absolute;
+    left: 12px;
+    color: #64748b;
+    display: flex;
+    pointer-events: none;
+  }
+  .input-wrap input {
+    width: 100%;
+    padding: 11px 40px 11px 38px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: #f8fafc;
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .input-wrap input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3.5px rgba(30, 58, 138, 0.12);
+  }
+  .toggle-pass {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    border-radius: 6px;
+  }
+  .toggle-pass:hover { color: var(--navy-900); background: #f1f5f9; }
+  .btn-unlock {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0b1938 0%, #1e3a8a 60%, #1d4ed8 100%);
+    box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-unlock:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px -6px rgba(15, 23, 42, 0.52), 0 0 0 2px rgba(212, 175, 55, 0.35);
+    filter: brightness(1.06);
+  }
+  .login-alt {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ================= MAIN DASHBOARD ================= */
+  #appContainer {
+    display: none;
+    padding: 16px;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+
+  .header {
+    background:
+      radial-gradient(circle at 92% 15%, rgba(212, 175, 55, 0.2) 0%, transparent 38%),
+      linear-gradient(135deg, #07122a 0%, #0f2350 55%, #1e3a8a 100%);
+    color: white;
+    padding: 18px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-bottom: 3px solid var(--gold-500);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 30px -10px rgba(9, 20, 44, 0.45);
+  }
+  .header-brand { display: flex; align-items: center; gap: 14px; }
+  .header-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .header-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #f5d061;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .header h1 { font-size: 1.28rem; font-weight: 800; letter-spacing: 0.01em; }
+  .header p { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .btn {
+    border: 1px solid transparent;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.15s, opacity 0.15s, filter 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28); }
+  .btn-gold { background: linear-gradient(135deg, #f5d061, #d4af37); color: #0f172a; border-color: rgba(255,255,255,0.25); font-weight: 700; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3); }
+  .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: white; }
+  .btn-warning { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; }
+  .btn-dark { background: #334155; color: white; }
+  .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+  .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; }
+  .btn-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); color: white; }
+  .btn-ghost-hdr {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+  }
+  .btn-ghost-hdr:hover { background: rgba(255, 255, 255, 0.18); }
+  .btn-sm { padding: 5px 9px; font-size: 0.73rem; border-radius: 7px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--card);
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab {
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.81rem;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+  .tab:hover { background: #eff6ff; border-color: #bfdbfe; color: var(--primary); }
+  .tab .tab-pill {
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, #0b1938, #1e3a8a);
+    color: white;
+    border-color: var(--gold-500);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  }
+  .tab.active .tab-pill {
+    background: rgba(212, 175, 55, 0.22);
+    color: #fde68a;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  /* Stat Cards */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), #3b82f6);
+  }
+  .stat-card.gold-top::before { background: linear-gradient(90deg, #b8860b, #f5d061); }
+  .stat-card.purple-top::before { background: linear-gradient(90deg, #6d28d9, #a855f7); }
+  .stat-card.teal-top::before { background: linear-gradient(90deg, #0f766e, #14b8a6); }
+  .stat-card.red-top::before { background: linear-gradient(90deg, #b91c1c, #f43f5e); }
+  .stat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .stat-card .label { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: #eff6ff; color: var(--primary); flex-shrink: 0;
+  }
+  .stat-card.purple-top .stat-icon { background: #f3e8ff; color: #6d28d9; }
+  .stat-card.teal-top .stat-icon { background: #ccfbf1; color: #0f766e; }
+  .stat-card.red-top .stat-icon { background: #fee2e2; color: #b91c1c; }
+  .stat-card .val { font-size: 1.58rem; font-weight: 800; margin: 6px 0 4px; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+  .stat-card .sub { font-size: 0.77rem; color: var(--muted); }
+
+  .prog-track {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .prog-track.sm { width: 112px; height: 5px; margin-top: 4px; }
+  .prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1e3a8a, #2563eb, #10b981);
+    transition: width 0.3s ease;
+  }
+
+  /* Panels */
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy-900);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #0b1938, #1e3a8a);
+    color: #fde68a;
+    font-size: 0.74rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-num.purple { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #ffffff; }
+
+  .site-hero-band {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #dbeafe;
+    border-left: 5px solid var(--gold-500);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .site-hero-title { font-size: 1.18rem; font-weight: 800; color: var(--navy-900); }
+  .site-hero-meta { font-size: 0.79rem; color: #475569; margin-top: 3px; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #dbe4f0;
+    padding: 11px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 7px 10px;
+    font-size: 0.79rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+  }
+  .filter-bar input:focus, .filter-bar select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+  }
+  .filter-bar input[type="text"] { min-width: 210px; flex: 1; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+  th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: top; }
+  th {
+    background: #f1f5fb;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  tbody tr:nth-child(even) { background: #fbfdff; }
+  tbody tr:hover { background: #eff6ff; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.wrap-cell { white-space: normal; min-width: 150px; }
+
+  .mono {
+    font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+    font-size: 0.73rem;
+  }
+  .ip-tag {
+    display: block;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 2px 6px;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    user-select: all;
+  }
+  .ip-tag.v4 { color: #0369a1; background: #f0f9ff; border-color: #bae6fd; }
+  .ip-tag.v6 { color: #6b21a8; background: #faf5ff; border-color: #e9d5ff; }
+  .ip-tag.mac { color: #334155; }
+
+  .badge {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-block;
+    border: 1px solid transparent;
+  }
+  .b-live { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .b-issue { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+  .b-cabling { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .b-pending { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+  .b-noc { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+  .b-sw { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .b-rack { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; cursor: default; }
+  .b-count { background: #ccfbf1; color: #115e59; border-color: #99f6e4; margin-top: 4px; }
+
+  .infra-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .infra-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    padding: 11px 13px;
+    border-radius: 9px;
+  }
+  .infra-item span { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .infra-item strong { display: block; font-size: 0.92rem; color: var(--navy-900); margin-top: 2px; }
+
+  .mat-summary { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .mat-pill {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .mat-pill.sw-pill { background: #f3e8ff; border-color: #d8b4fe; color: #6b21a8; }
+  .mat-pill.ip-pill { background: #ecfeff; border-color: #a5f3fc; color: #0e7490; }
+
+  .dash-foot {
+    text-align: center;
+    padding: 10px 8px 4px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .dash-foot strong { color: var(--navy-900); }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 14, 32, 0.68);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+  .modal {
+    background: white;
+    width: 100%;
+    max-width: 780px;
+    border-radius: 16px;
+    padding: 20px 22px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    animation: fadeSlideUp 0.2s ease-out;
+  }
+  .modal h3 {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eef2f8;
+    color: var(--navy-900);
+    font-size: 1.08rem;
+    font-weight: 800;
+  }
+  .form-section-title {
+    grid-column: 1 / -1;
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-top: 8px;
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.74rem; font-weight: 700; color: #334155; }
+  input, select {
+    padding: 9px 11px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: #ffffff;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.11);
+  }
+  .hint { font-size: 0.69rem; color: #64748b; }
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 780px) {
+    #loginScreen { padding: 14px; }
+    .login-shell { grid-template-columns: 1fr; max-width: 440px; }
+    .login-brand { padding: 26px 22px; border-right: none; border-bottom: 2px solid rgba(212, 175, 55, 0.4); }
+    .brand-title { font-size: 1.55rem; }
+    .brand-features, .brand-foot { display: none; }
+    .brand-sub { margin-bottom: 0; font-size: 0.82rem; }
+    .login-card { padding: 26px 22px; }
+    #appContainer { padding: 10px; }
+    .header { padding: 14px 15px; }
+    .header h1 { font-size: 1.08rem; }
+  }
+</style>
+</head>
+<body>
+
+<input type="file" id="restoreFileInput" accept=".json" style="display:none" onchange="handleRestoreFile(event)">
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginScreen">
+  <div class="login-shell">
+    <!-- Left Brand Panel -->
+    <div class="login-brand">
+      <div>
+        <div class="brand-emblem">
+          <!-- Custom Sureksha Vision Shield + Camera Eye Logo -->
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="svGold" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF3C4"/>
+                <stop offset="45%" stop-color="#F5D061"/>
+                <stop offset="100%" stop-color="#B8860B"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 5L54 14V30C54 44.5 44.6 54.4 32 59C19.4 54.4 10 44.5 10 30V14L32 5Z" stroke="url(#svGold)" stroke-width="3.2" fill="rgba(212,175,55,0.08)"/>
+            <path d="M16 32C20 24.5 25.5 21.5 32 21.5C38.5 21.5 44 24.5 48 32C44 39.5 38.5 42.5 32 42.5C25.5 42.5 20 39.5 16 32Z" stroke="url(#svGold)" stroke-width="2.6"/>
+            <circle cx="32" cy="32" r="5.5" fill="url(#svGold)"/>
+            <circle cx="33.8" cy="30.2" r="1.6" fill="#07122a"/>
+          </svg>
+        </div>
+        <div class="brand-title">SUREKSHA VISION</div>
+        <div class="brand-divider"></div>
+        <p class="brand-sub">CCTV &amp; NOC Multi-Site Surveillance Management Portal</p>
+
+        <div class="brand-features">
+          <div class="bf-item">
+            <div class="bf-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>
+            </div>
+            <span>Floor-Wise L2 / L3 Switch &amp; Material Tracking</span>
+          </div>
+          <div class="bf-item">
+            <div class="bf-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </div>
+            <span>Camera IPv4 / IPv6, Room, Rack &amp; Port Mapping</span>
+          </div>
+          <div class="bf-item">
+            <div class="bf-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <span>AES-256-GCM Encrypted Offline Storage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-foot">
+        <span><strong>www.surekshavision.site</strong></span>
+        <span>Secure Field Ops Vault</span>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="login-card">
+      <span class="enc-badge"><span class="enc-dot"></span><span id="encModeBadge">AES-256-GCM Encrypted</span></span>
+      <h2>Welcome Back</h2>
+      <p class="login-lead">Apna Login ID aur Password daal kar encrypted site data unlock karein.</p>
+
+      <div id="loginError" class="login-err">Galat Login ID ya Password! Dobara koshish karein.</div>
+
+      <div class="form-group" style="margin-bottom:13px;">
+        <label for="loginUser">Login ID</label>
+        <div class="input-wrap">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </span>
+          <input type="text" id="loginUser" placeholder="Enter Login ID" value="admin" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:6px;">
+        <label for="loginPass">Password</label>
+        <div class="input-wrap">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input type="password" id="loginPass" placeholder="Enter Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleLogin()">
+          <button type="button" class="toggle-pass" id="togglePassBtn" title="Show/Hide Password" onclick="toggleLoginPass()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-unlock" onclick="handleLogin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+        Unlock Dashboard
+      </button>
+
+      <div class="login-alt">
+        <button type="button" class="link-btn" onclick="triggerRestore()">Restore Encrypted Backup (.json)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MAIN DASHBOARD ================= -->
+<div id="appContainer">
+  <div class="header">
+    <div class="header-brand">
+      <div class="header-logo">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="svGoldHdr" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF3C4"/>
+              <stop offset="50%" stop-color="#F5D061"/>
+              <stop offset="100%" stop-color="#B8860B"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 5L54 14V30C54 44.5 44.6 54.4 32 59C19.4 54.4 10 44.5 10 30V14L32 5Z" stroke="url(#svGoldHdr)" stroke-width="3.6" fill="rgba(212,175,55,0.08)"/>
+          <path d="M16 32C20 24.5 25.5 21.5 32 21.5C38.5 21.5 44 24.5 48 32C44 39.5 38.5 42.5 32 42.5C25.5 42.5 20 39.5 16 32Z" stroke="url(#svGoldHdr)" stroke-width="2.8"/>
+          <circle cx="32" cy="32" r="5.5" fill="url(#svGoldHdr)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="header-eyebrow">SUREKSHA VISION</div>
+        <h1>CCTV &amp; NOC Multi-Site Master Tracker</h1>
+        <p>Floor-Wise L2/L3 Switch &bull; Camera IPv4/IPv6, Name, Room &amp; Rack Tracking &bull; NOC Config</p>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-gold" onclick="openSiteModal()">+ Add New Site</button>
+      <button class="btn btn-success" onclick="copyWhatsAppReport()">WhatsApp Report</button>
+      <button class="btn btn-ghost-hdr" onclick="exportAllCSV()">Master CSV</button>
+      <button class="btn btn-teal" onclick="downloadEncryptedBackup()">Backup (.json)</button>
+      <button class="btn btn-ghost-hdr" onclick="triggerRestore()">Restore</button>
+      <button class="btn btn-ghost-hdr" onclick="openModal('passModal')">Change Password</button>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="siteTabs"></div>
+  <div id="mainContent"></div>
+
+  <div class="dash-foot">
+    <strong>SUREKSHA VISION</strong> &bull; Encrypted Local Surveillance Tracker &bull; www.surekshavision.site
+  </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="passModal">
+  <div class="modal" style="max-width:430px;">
+    <h3>Change Login ID &amp; Password</h3>
+    <div class="form-group"><label>New Login ID</label><input type="text" id="newLoginId" placeholder="e.g., admin"></div>
+    <div class="form-group"><label>New Password (min 6 chars)</label><input type="password" id="newLoginPass" placeholder="Enter new strong password"></div>
+    <div class="btn-group" style="margin-top:14px; justify-content:flex-end;">
+      <button class="btn btn-dark" onclick="closeModal('passModal')">Cancel</button>
+      <button class="btn btn-success" onclick="changeCredentials()">Update &amp; Re-Encrypt</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Site Modal -->
+<div class="modal-backdrop" id="siteModal">
+  <div class="modal">
+    <h3 id="siteModalTitle">Add New Project Site</h3>
+    <input type="hidden" id="editSiteId">
+    <div class="form-grid">
+      <div class="form-group"><label>Site Name *</label><input type="text" id="sName"></div>
+      <div class="form-group"><label>City / Location *</label><input type="text" id="sCity"></div>
+      <div class="form-group"><label>Total Planned Cameras *</label><input type="number" id="sPlanned" value="16"></div>
+      <div class="form-group"><label>Total Cabling Planned (m)</label><input type="number" id="sCableTotal" value="1000"></div>
+      <div class="form-group full"><label>NVR Details</label><input type="text" id="sNvr"></div>
+      <div class="form-group full"><label>Main NOC Rack &amp; Switch Summary</label><input type="text" id="sPoe"></div>
+    </div>
+    <div class="btn-group" style="margin-top:14px; justify-content:flex-end;">
+      <button class="btn btn-dark" onclick="closeModal('siteModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSite()">Save Site</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Floor Modal -->
+<div class="modal-backdrop" id="floorModal">
+  <div class="modal">
+    <h3 id="floorModalTitle">Add / Edit Floor, L2/L3 Switch &amp; Material Details</h3>
+    <input type="hidden" id="editFloorIdx">
+    <div class="form-grid">
+      <div class="form-group"><label>Floor / Zone Name *</label><input type="text" id="fName" placeholder="e.g., Ground Floor / 1st Floor"></div>
+      <div class="form-group"><label>Daily Date *</label><input type="date" id="fDate"></div>
+      <div class="form-group"><label>Installed By *</label><input type="text" id="fInstalledBy"></div>
+      <div class="form-group"><label>Planned Cameras</label><input type="number" id="fPlanned" value="0"></div>
+      <div class="form-group"><label>Installed &amp; Live</label><input type="number" id="fInstalled" value="0"></div>
+      <div class="form-group"><label>Cabling Done (m)</label><input type="number" id="fCableDone" value="0"></div>
+      <div class="form-group"><label style="color:#6b21a8;">L2 Switch (Qty)</label><input type="number" id="fL2Switch" value="0"></div>
+      <div class="form-group"><label style="color:#6b21a8;">L3 Switch (Qty)</label><input type="number" id="fL3Switch" value="0"></div>
+      <div class="form-group"><label>1m Patch Cable</label><input type="number" id="fPatch1m" value="0"></div>
+      <div class="form-group"><label>2m Patch Cable</label><input type="number" id="fPatch2m" value="0"></div>
+      <div class="form-group"><label>IO Box</label><input type="number" id="fIoBox" value="0"></div>
+      <div class="form-group"><label>IO / Keystone</label><input type="number" id="fIo" value="0"></div>
+      <div class="form-group"><label>Rack Patch Panel</label><input type="number" id="fPatchPanel" value="0"></div>
+      <div class="form-group"><label>HDMI Cable</label><input type="number" id="fHdmi" value="0"></div>
+      <div class="form-group"><label>HDMI Extender</label><input type="number" id="fHdmiExt" value="0"></div>
+      <div class="form-group"><label>HDMI Converter</label><input type="number" id="fHdmiConv" value="0"></div>
+      <div class="form-group"><label>USB Converter</label><input type="number" id="fUsbConv" value="0"></div>
+      <div class="form-group"><label>Screen / Monitor</label><input type="number" id="fScreen" value="0"></div>
+      <div class="form-group full"><label>Switch Model / Rack / Port Note</label><input type="text" id="fPoeNote" placeholder="e.g., 2x Cisco L2 24P + 1x L3 Core in 12U Rack"></div>
+    </div>
+    <div class="btn-group" style="margin-top:14px; justify-content:flex-end;">
+      <button class="btn btn-dark" onclick="closeModal('floorModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFloor()">Save Floor Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Camera Modal -->
+<div class="modal-backdrop" id="camModal">
+  <div class="modal">
+    <h3 id="camModalTitle">Add / Edit Floor Camera Details (IPv4, IPv6, Room &amp; Rack)</h3>
+    <input type="hidden" id="editCamIdx">
+    <datalist id="floorList"></datalist>
+    <datalist id="rackList"></datalist>
+    <div class="form-grid">
+      <div class="form-section-title">1. Camera Identity &amp; Location</div>
+      <div class="form-group">
+        <label>Camera ID *</label>
+        <input type="text" id="cId" placeholder="e.g., P1-CAM-01">
+      </div>
+      <div class="form-group">
+        <label>Camera Name (Kis Name Se Hai)</label>
+        <input type="text" id="cName" placeholder="e.g., Main Gate Bullet 01">
+      </div>
+      <div class="form-group">
+        <label>Floor / Zone *</label>
+        <input type="text" id="cFloor" list="floorList" placeholder="Select or type floor">
+      </div>
+      <div class="form-group">
+        <label>Room / Exact Area (Kis Room Ka)</label>
+        <input type="text" id="cRoom" placeholder="e.g., Server Room / Reception / Bay 4">
+      </div>
+
+      <div class="form-section-title">2. Rack, Switch &amp; Network (IPv4 / IPv6)</div>
+      <div class="form-group">
+        <label style="color:#6b21a8;">Connected Rack (Kis Rack Se Juda)</label>
+        <input type="text" id="cRack" list="rackList" placeholder="e.g., NOC Main Rack (12U)">
+      </div>
+      <div class="form-group">
+        <label>Switch / PoE Port &amp; NVR Ch</label>
+        <input type="text" id="cPort" placeholder="e.g., CH-29 / SW-02 P-05">
+      </div>
+      <div class="form-group">
+        <label style="color:#0369a1;">IPv4 Address</label>
+        <input type="text" id="cIpv4" class="mono" spellcheck="false" placeholder="e.g., 192.168.10.25">
+        <span class="hint">Format: 192.168.x.x (ya DHCP)</span>
+      </div>
+      <div class="form-group">
+        <label style="color:#6b21a8;">IPv6 Address</label>
+        <input type="text" id="cIpv6" class="mono" spellcheck="false" placeholder="e.g., 2001:db8::25">
+        <span class="hint">Format: 2001:db8::x / fe80::x</span>
+      </div>
+      <div class="form-group">
+        <label>MAC Address (Optional)</label>
+        <input type="text" id="cMac" class="mono" spellcheck="false" placeholder="e.g., AA:BB:CC:DD:EE:FF">
+      </div>
+      <div class="form-group">
+        <label>Camera Type</label>
+        <select id="cType">
+          <option>IP Bullet Camera</option>
+          <option>IP Dome Camera</option>
+          <option>PTZ Camera</option>
+          <option>ANPR Camera</option>
+          <option>Fisheye Camera</option>
+        </select>
+      </div>
+
+      <div class="form-section-title">3. Installation &amp; Issue Status</div>
+      <div class="form-group"><label>Daily Date *</label><input type="date" id="cDate"></div>
+      <div class="form-group"><label>Installed By *</label><input type="text" id="cInstalledBy" placeholder="e.g., Istiyaque"></div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="cStatus">
+          <option value="Completed & Live">Completed &amp; Live</option>
+          <option value="Installed with Issue">Installed with Issue</option>
+          <option value="Cabling Done">Cabling Done</option>
+          <option value="Not Started">Not Started</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Cabling Used (m)</label><input type="number" id="cCable" value="40"></div>
+      <div class="form-group full"><label>Pending Work / Issue / Extra Details</label><input type="text" id="cIssue" placeholder="e.g., Camera brand/model, VLAN, login note, angle pending"></div>
+    </div>
+    <div class="btn-group" style="margin-top:14px; justify-content:flex-end;">
+      <button class="btn btn-dark" onclick="closeModal('camModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCamera()">Save Camera</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit NOC Modal -->
+<div class="modal-backdrop" id="nocModal">
+  <div class="modal">
+    <h3 id="nocModalTitle">Add / Edit NOC Cabling &amp; Configuration</h3>
+    <input type="hidden" id="editNocIdx">
+    <div class="form-grid">
+      <div class="form-group"><label>NOC Task / Device *</label><input type="text" id="nTask"></div>
+      <div class="form-group"><label>Date *</label><input type="date" id="nDate"></div>
+      <div class="form-group"><label>Done By *</label><input type="text" id="nDoneBy"></div>
+      <div class="form-group"><label>NOC Location / Rack</label><input type="text" id="nRack"></div>
+      <div class="form-group"><label>Cabling Type &amp; Length</label><input type="text" id="nCable"></div>
+      <div class="form-group"><label>Config (IP / VLAN / Port)</label><input type="text" id="nConfig"></div>
+      <div class="form-group"><label>Cabling Status</label>
+        <select id="nCableStatus"><option value="Completed">Completed</option><option value="In Progress">In Progress</option><option value="Pending">Pending</option></select>
+      </div>
+      <div class="form-group"><label>Config Status</label>
+        <select id="nConfigStatus"><option value="Configured & Live">Configured &amp; Live</option><option value="In Progress">In Progress</option><option value="Pending">Pending</option></select>
+      </div>
+      <div class="form-group full"><label>Remarks / Pending Action</label><input type="text" id="nRemark"></div>
+    </div>
+    <div class="btn-group" style="margin-top:14px; justify-content:flex-end;">
+      <button class="btn btn-dark" onclick="closeModal('nocModal')">Cancel</button>
+      <button class="btn btn-purple" onclick="saveNoc()">Save NOC Entry</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= ENCRYPTION ENGINE (UNCHANGED KEYS & FORMAT) ================= */
+const AUTH_KEY = 'cctv_noc_auth_v6';
+const DATA_KEY = 'cctv_noc_enc_data_v6';
+const hasWebCrypto = !!(window.crypto && window.crypto.subtle);
+
+document.getElementById('encModeBadge').innerText = hasWebCrypto
+  ? 'AES-256-GCM + PBKDF2-SHA256 Active'
+  : 'Local Encrypted Mode (Offline File)';
+
+function toggleLoginPass() {
+  const inp = document.getElementById('loginPass');
+  const btn = document.getElementById('togglePassBtn');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+  } else {
+    inp.type = 'password';
+    btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  }
+}
+
+function toBase64(bytes) { let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
+function fromBase64(b64) { const bin = atob(b64); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+
+function fallbackHash(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+function fallbackXor(text, key) {
+  const b = new TextEncoder().encode(text), k = new TextEncoder().encode(key), o = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) o[i] = b[i] ^ k[i % k.length] ^ ((i * 31) & 255);
+  return toBase64(o);
+}
+function fallbackUnxor(b64, key) {
+  const b = fromBase64(b64), k = new TextEncoder().encode(key), o = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) o[i] = b[i] ^ k[i % k.length] ^ ((i * 31) & 255);
+  return new TextDecoder().decode(o);
+}
+
+async function hashPassword(user, pass) {
+  const raw = `${user}::${pass}::CCTV_SALT_2026`;
+  if (!hasWebCrypto) return 'fb_' + fallbackHash(raw);
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  return 'sha_' + toBase64(new Uint8Array(buf));
+}
+async function deriveAesKey(pass, salt) {
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function encryptData(obj, pass) {
+  const json = JSON.stringify(obj);
+  if (!hasWebCrypto) return JSON.stringify({ mode: 'fb', payload: fallbackXor(json, pass) });
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveAesKey(pass, salt);
+  const enc = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(json));
+  return JSON.stringify({ mode: 'aes', salt: toBase64(salt), iv: toBase64(iv), payload: toBase64(new Uint8Array(enc)) });
+}
+async function decryptData(str, pass) {
+  const p = JSON.parse(str);
+  if (p.mode === 'fb') return JSON.parse(fallbackUnxor(p.payload, pass));
+  const key = await deriveAesKey(pass, fromBase64(p.salt));
+  const dec = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromBase64(p.iv) }, key, fromBase64(p.payload));
+  return JSON.parse(new TextDecoder().decode(dec));
+}
+
+/* ================= HELPERS & SAFE NON-DESTRUCTIVE MIGRATION ================= */
+function esc(v) {
+  return String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function csvEsc(v) {
+  return `"${String(v ?? '').replace(/"/g, '""')}"`;
+}
+function isValidIpv4(ip) {
+  const host = ip.trim().split('/')[0];
+  const m = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  return [m[1], m[2], m[3], m[4]].every(n => Number(n) >= 0 && Number(n) <= 255);
+}
+function isValidIpv6(ip) {
+  const host = ip.trim().split('/')[0].split('%')[0];
+  if (!host.includes(':')) return false;
+  try { new URL(`http://[${host}]/`); return true; } catch { return false; }
+}
+function isIgnoredNetVal(val) {
+  return /^(|na|n\/a|dhcp|pending|none|-)$/i.test(val.trim());
+}
+function getTodayDate() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function migrateSitesData(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(s => ({
+    ...s,
+    floors: Array.isArray(s.floors) ? s.floors : [],
+    noc: Array.isArray(s.noc) ? s.noc : [],
+    cameras: Array.isArray(s.cameras) ? s.cameras.map(c => ({
+      ...c,
+      name: c.name ?? '',
+      room: c.room ?? '',
+      rack: c.rack ?? '',
+      ipv4: c.ipv4 ?? '',
+      ipv6: c.ipv6 ?? '',
+      mac: c.mac ?? ''
+    })) : []
+  }));
+}
+
+const today = getTodayDate();
+
+const defaultData = [
+  {
+    id: 'patna-1', name: 'Patna Site 1 (Patliputra MSC)', city: 'Patna, Bihar',
+    plannedCameras: 77, nvr: '128-Ch NVR', poe: '4x L2 PoE + 1x L3 Core Switch', cableTotal: 4500,
+    floors: [
+      { name: 'Ground Floor / NOC Room', date: today, installedBy: 'Istiyaque & Aslam', planned: 36, installed: 28, cableDone: 2100, l2Switch: 2, l3Switch: 1, patch1m: 36, patch2m: 12, ioBox: 36, io: 36, patchPanel: 2, hdmi: 2, hdmiExt: 2, hdmiConv: 1, usbConv: 1, screen: 2, poeNote: '2x L2 (SW-01,02) + 1x L3 Core' },
+      { name: '1st Floor', date: today, installedBy: 'Aslam', planned: 26, installed: 18, cableDone: 1400, l2Switch: 1, l3Switch: 0, patch1m: 26, patch2m: 6, ioBox: 26, io: 26, patchPanel: 1, hdmi: 0, hdmiExt: 0, hdmiConv: 0, usbConv: 0, screen: 0, poeNote: '1x L2 (SW-03)' },
+      { name: 'Outer Yard & Gate', date: today, installedBy: 'Istiyaque', planned: 15, installed: 12, cableDone: 780, l2Switch: 1, l3Switch: 0, patch1m: 15, patch2m: 4, ioBox: 15, io: 15, patchPanel: 1, hdmi: 0, hdmiExt: 0, hdmiConv: 0, usbConv: 0, screen: 0, poeNote: '1x L2 (SW-04)' }
+    ],
+    cameras: [
+      { id: 'P1-CAM-29', name: 'Bay 6 Bullet Cam', room: 'Dispatch Bay 6', rack: 'NOC Server Room (12U)', ipv4: '', ipv6: '', mac: '', date: today, installedBy: 'Aslam', floor: 'Ground Floor / NOC Room', type: 'IP Bullet Camera', port: 'CH-29 / SW-02 P-05', status: 'Cabling Done', cable: 60, issue: 'Camera mounting pending' }
+    ],
+    noc: [
+      { task: 'NOC Main Rack & Patch Panel Termination', date: today, doneBy: 'Istiyaque & Aslam', rack: 'NOC Server Room (12U)', cable: 'Cat6 320m + 24P Patch Panel', config: 'Port 1-48 Tagged', cableStatus: 'Completed', configStatus: 'Configured & Live', remark: 'Rack dressing complete' },
+      { task: 'L2 Switch to L3 Core Uplink & VLAN', date: today, doneBy: 'Istiyaque', rack: 'NOC Main Rack', cable: 'Fiber / Cat6 Uplink 45m', config: 'VLAN 10 (CCTV), VLAN 20 (Data) | Trunk Gi0/1-2', cableStatus: 'Completed', configStatus: 'Configured & Live', remark: 'Uplink verified' }
+    ]
+  },
+  {
+    id: 'patna-2', name: 'Patna Site 2', city: 'Patna, Bihar',
+    plannedCameras: 16, nvr: '32-Ch NVR', poe: '1x L2 24-Port PoE Switch', cableTotal: 850,
+    floors: [
+      { name: 'Ground Floor', date: today, installedBy: 'Istiyaque', planned: 10, installed: 9, cableDone: 520, l2Switch: 1, l3Switch: 0, patch1m: 10, patch2m: 4, ioBox: 10, io: 10, patchPanel: 1, hdmi: 1, hdmiExt: 1, hdmiConv: 0, usbConv: 0, screen: 1, poeNote: '1x L2 (24P)' },
+      { name: '1st Floor', date: today, installedBy: 'Istiyaque', planned: 6, installed: 6, cableDone: 310, l2Switch: 0, l3Switch: 0, patch1m: 6, patch2m: 2, ioBox: 6, io: 6, patchPanel: 0, hdmi: 0, hdmiExt: 0, hdmiConv: 0, usbConv: 0, screen: 0, poeNote: 'Connected to Ground L2' }
+    ],
+    cameras: [], noc: []
+  },
+  {
+    id: 'ranchi-1', name: 'Ranchi Site 1 (Flipkart 3PL)', city: 'Ranchi, Jharkhand',
+    plannedCameras: 77, nvr: '128-Ch Sparsh NVR', poe: '4x L2 PoE + 1x L3 Core Switch', cableTotal: 4200,
+    floors: [
+      { name: 'Ground Floor & NOC', date: today, installedBy: 'Istiyaque', planned: 49, installed: 48, cableDone: 2670, l2Switch: 3, l3Switch: 1, patch1m: 49, patch2m: 14, ioBox: 49, io: 49, patchPanel: 3, hdmi: 4, hdmiExt: 3, hdmiConv: 1, usbConv: 2, screen: 3, poeNote: '3x L2 + 1x L3 Core' },
+      { name: '1st Floor / Mezzanine', date: today, installedBy: 'Istiyaque', planned: 28, installed: 27, cableDone: 1450, l2Switch: 1, l3Switch: 0, patch1m: 28, patch2m: 6, ioBox: 28, io: 28, patchPanel: 1, hdmi: 0, hdmiExt: 0, hdmiConv: 0, usbConv: 0, screen: 0, poeNote: '1x L2 (24P)' }
+    ],
+    cameras: [{ id: 'R1-CAM-34', name: 'Dock 4 Bullet', room: 'Loading Dock 4', rack: 'NOC Control Room', ipv4: '', ipv6: '', mac: '', date: today, installedBy: 'Istiyaque', floor: 'Ground Floor & NOC', type: 'IP Bullet Camera', port: 'CH-34 / SW-02 P-10', status: 'Installed with Issue', cable: 65, issue: 'Angle alignment pending' }],
+    noc: [{ task: '128-Ch Sparsh NVR & 3-Monitor NOC Wall', date: today, doneBy: 'Istiyaque', rack: 'NOC Control Room', cable: 'HDMI + KVM Extender', config: '75 Cams Mapped on 3 Screens', cableStatus: 'Completed', configStatus: 'Configured & Live', remark: 'Live monitoring ok' }]
+  },
+  {
+    id: 'ranchi-2', name: 'Ranchi Site 2', city: 'Ranchi, Jharkhand',
+    plannedCameras: 17, nvr: '32-Ch NVR', poe: '2x L2 16-Port PoE Switches', cableTotal: 950,
+    floors: [{ name: 'Ground Floor & Gate', date: today, installedBy: 'Istiyaque', planned: 17, installed: 16, cableDone: 920, l2Switch: 2, l3Switch: 0, patch1m: 17, patch2m: 6, ioBox: 17, io: 17, patchPanel: 1, hdmi: 1, hdmiExt: 1, hdmiConv: 0, usbConv: 0, screen: 1, poeNote: '2x L2 Switch' }],
+    cameras: [], noc: []
+  },
+  {
+    id: 'muz-old', name: 'Muzaffarpur Old MSC', city: 'Muzaffarpur, Bihar',
+    plannedCameras: 14, nvr: '16-Ch NVR', poe: '1x L2 16-Port PoE Switch', cableTotal: 750,
+    floors: [{ name: 'Main Hall & Reception', date: today, installedBy: 'Istiyaque', planned: 14, installed: 12, cableDone: 730, l2Switch: 1, l3Switch: 0, patch1m: 14, patch2m: 6, ioBox: 14, io: 14, patchPanel: 1, hdmi: 2, hdmiExt: 2, hdmiConv: 1, usbConv: 1, screen: 2, poeNote: '1x L2 (16P)' }],
+    cameras: [
+      { id: 'MZ1-CAM-04', name: 'Reception Dome', room: 'Reception', rack: 'Main Rack', ipv4: '', ipv6: '', mac: '', date: today, installedBy: 'Istiyaque', floor: 'Main Hall & Reception', type: 'IP Dome Camera', port: 'CH-04', status: 'Installed with Issue', cable: 35, issue: 'Reception display + Monitor activation pending' },
+      { id: 'MZ1-CAM-09', name: 'Warehouse Bullet', room: 'Warehouse', rack: 'Main Rack', ipv4: '', ipv6: '', mac: '', date: today, installedBy: 'Istiyaque', floor: 'Main Hall & Reception', type: 'IP Bullet Camera', port: 'CH-09', status: 'Installed with Issue', cable: 50, issue: '1 Faulty camera replacement needed' }
+    ],
+    noc: [{ task: 'Reception Monitor & Rack Dressing', date: today, doneBy: 'Istiyaque', rack: 'Main Rack', cable: 'HDMI Extender', config: 'Display Output', cableStatus: 'In Progress', configStatus: 'Pending', remark: 'Labeling & monitor activation pending' }]
+  },
+  {
+    id: 'muz-new', name: 'Muzaffarpur New MSC', city: 'Muzaffarpur, Bihar',
+    plannedCameras: 16, nvr: '32-Ch NVR', poe: '2x L2 16-Port PoE Switches', cableTotal: 900,
+    floors: [{ name: 'Ground & 1st Floor', date: today, installedBy: 'Istiyaque', planned: 16, installed: 13, cableDone: 820, l2Switch: 2, l3Switch: 0, patch1m: 16, patch2m: 5, ioBox: 16, io: 16, patchPanel: 1, hdmi: 1, hdmiExt: 0, hdmiConv: 0, usbConv: 0, screen: 1, poeNote: '2x L2 Switch' }],
+    cameras: [], noc: []
+  }
+];
+
+let sites = [];
+let sessionPass = '';
+let activeTab = 'ALL';
+let camFilterFloor = '';
+let camFilterRack = '';
+let camFilterStatus = '';
+let camSearch = '';
+
+/* ================= AUTH & STORAGE ================= */
+async function handleLogin() {
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  errEl.innerText = 'Galat Login ID ya Password! Dobara koshish karein.';
+
+  let savedHash = localStorage.getItem(AUTH_KEY);
+  if (!savedHash) {
+    savedHash = await hashPassword('admin', 'Admin@2026');
+    localStorage.setItem(AUTH_KEY, savedHash);
+  }
+  const enteredHash = await hashPassword(user, pass);
+  if (enteredHash !== savedHash) { errEl.style.display = 'block'; return; }
+
+  const encStr = localStorage.getItem(DATA_KEY);
+  if (encStr) {
+    try {
+      const loaded = await decryptData(encStr, pass);
+      sites = migrateSitesData(loaded);
+      sessionPass = pass;
+    } catch (e) {
+      errEl.innerText = 'Saved encrypted data decrypt nahi ho saka! Purana data safe hai, delete nahi hua. Same browser/mode aur password check karein.';
+      errEl.style.display = 'block';
+      sessionPass = '';
+      return;
+    }
+  } else {
+    sessionPass = pass;
+    sites = migrateSitesData(JSON.parse(JSON.stringify(defaultData)));
+    await saveState();
+  }
+
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appContainer').style.display = 'block';
+  document.getElementById('loginPass').value = '';
+  render();
+}
+
+async function changeCredentials() {
+  const newUser = document.getElementById('newLoginId').value.trim();
+  const newPass = document.getElementById('newLoginPass').value;
+  if (!newUser || newPass.length < 6) return alert('Valid Login ID aur kam se kam 6 character ka password dalein.');
+  localStorage.setItem(AUTH_KEY, await hashPassword(newUser, newPass));
+  sessionPass = newPass;
+  await saveState();
+  closeModal('passModal');
+  alert('Login ID & Password update ho gaya aur poora data re-encrypt ho gaya!');
+}
+
+function logout() {
+  sessionPass = ''; sites = [];
+  document.getElementById('appContainer').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+async function saveState() {
+  if (!sessionPass) return;
+  try {
+    const encrypted = await encryptData(sites, sessionPass);
+    localStorage.setItem(DATA_KEY, encrypted);
+  } catch (e) {
+    alert('Save error! Data browser storage mein save nahi ho saka: ' + (e.message || e));
+  }
+  render();
+}
+
+/* Encrypted Backup & Restore */
+function downloadEncryptedBackup() {
+  const encData = localStorage.getItem(DATA_KEY);
+  const encAuth = localStorage.getItem(AUTH_KEY);
+  if (!encData) return alert('Abhi koi saved encrypted data nahi mila.');
+  const backup = {
+    app: 'cctv_noc_master_v6',
+    brand: 'SUREKSHA VISION',
+    exportedAt: new Date().toISOString(),
+    authKey: AUTH_KEY,
+    dataKey: DATA_KEY,
+    auth: encAuth || null,
+    data: encData
+  };
+  downloadBlob(JSON.stringify(backup, null, 2), `SurekshaVision_CCTV_Backup_${getTodayDate()}.json`, 'application/json');
+}
+function triggerRestore() {
+  const input = document.getElementById('restoreFileInput');
+  input.value = '';
+  input.click();
+}
+function handleRestoreFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || typeof parsed.data !== 'string') return alert('Invalid backup file format!');
+      const env = JSON.parse(parsed.data);
+      if (!env || !env.payload || (env.mode !== 'aes' && env.mode !== 'fb')) {
+        return alert('Backup ke andar encrypted payload valid nahi hai!');
+      }
+      if (!confirm('Is backup se current saved browser data replace hoga. Kya aap restore karna chahte hain?')) return;
+      localStorage.setItem(DATA_KEY, parsed.data);
+      if (parsed.auth && typeof parsed.auth === 'string') localStorage.setItem(AUTH_KEY, parsed.auth);
+      alert('Backup restore ho gaya! Ab Login ID/Password daal kar dashboard unlock karein.');
+      logout();
+    } catch {
+      alert('Backup file read nahi ho saki: invalid JSON.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ================= DASHBOARD LOGIC ================= */
+function sumField(arr, key) { return (arr || []).reduce((acc, item) => acc + Number(item[key] || 0), 0); }
+function getBadgeClass(s) {
+  if (['Completed & Live','Completed','Configured & Live'].includes(s)) return 'b-live';
+  if (s === 'Installed with Issue') return 'b-issue';
+  if (['Cabling Done','In Progress'].includes(s)) return 'b-cabling';
+  return 'b-pending';
+}
+function setTab(id) {
+  activeTab = id;
+  camFilterFloor = '';
+  camFilterRack = '';
+  camFilterStatus = '';
+  camSearch = '';
+  render();
+}
+function uniqueClean(arr) {
+  const seen = new Set();
+  const out = [];
+  arr.forEach(v => {
+    const t = String(v || '').trim();
+    if (!t) return;
+    const k = t.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(t); }
+  });
+  return out;
+}
+
+function getFilteredCameras(s) {
+  const q = camSearch.trim().toLowerCase();
+  return (s.cameras || []).map((c, idx) => ({ c, idx })).filter(({ c }) => {
+    if (camFilterFloor && String(c.floor || '').trim().toLowerCase() !== camFilterFloor.toLowerCase()) return false;
+    if (camFilterRack === '__NONE__' && String(c.rack || '').trim() !== '') return false;
+    if (camFilterRack && camFilterRack !== '__NONE__' && String(c.rack || '').trim().toLowerCase() !== camFilterRack.toLowerCase()) return false;
+    if (camFilterStatus && c.status !== camFilterStatus) return false;
+    if (q) {
+      const hay = [c.id, c.name, c.floor, c.room, c.rack, c.port, c.ipv4, c.ipv6, c.mac, c.type, c.installedBy, c.issue, c.status].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function buildCamRowsHtml(siteId, filtered) {
+  if (!filtered.length) return '<tr><td colspan="9" style="color:#64748b; text-align:center; padding:18px;">Koi matching camera record nahi mila</td></tr>';
+  return filtered.map(({ c, idx }) => {
+    const ipHtml = [
+      c.ipv4 ? `<span class="ip-tag mono v4">v4: ${esc(c.ipv4)}</span>` : '',
+      c.ipv6 ? `<span class="ip-tag mono v6">v6: ${esc(c.ipv6)}</span>` : '',
+      c.mac ? `<span class="ip-tag mono mac">MAC: ${esc(c.mac)}</span>` : ''
+    ].filter(Boolean).join('') || '<small style="color:#94a3b8;">No IP set</small>';
+
+    return `<tr>
+      <td><strong>${esc(c.id)}</strong>${c.name ? `<br><small style="color:#0f766e; font-weight:700;">${esc(c.name)}</small>` : ''}</td>
+      <td><strong>${esc(c.floor || '-')}</strong>${c.room ? `<br><small style="color:#64748b;">Room: ${esc(c.room)}</small>` : ''}</td>
+      <td>${c.rack ? `<span class="badge b-rack">${esc(c.rack)}</span><br>` : '<small style="color:#94a3b8;">No Rack</small><br>'}<small style="color:#334155;">${esc(c.port || '-')} &bull; ${esc(c.type || '-')}</small></td>
+      <td>${ipHtml}</td>
+      <td>${esc(c.date || '-')}<br><small><strong>${esc(c.installedBy || '-')}</strong></small></td>
+      <td>${esc(c.cable || 0)}m</td>
+      <td><span class="badge ${getBadgeClass(c.status)}" onclick="cycleCam('${esc(siteId)}',${idx})">${esc(c.status)}</span></td>
+      <td class="wrap-cell">${esc(c.issue || '-')}</td>
+      <td>
+        <button class="btn btn-warning btn-sm" onclick="openCamModal(${idx})">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCam('${esc(siteId)}',${idx})">Del</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function updateCamFilter() {
+  const s = sites.find(x => x.id === activeTab);
+  if (!s) return;
+  const fEl = document.getElementById('camFilterFloor');
+  const rEl = document.getElementById('camFilterRack');
+  const stEl = document.getElementById('camFilterStatus');
+  const qEl = document.getElementById('camSearchInput');
+  if (fEl) camFilterFloor = fEl.value;
+  if (rEl) camFilterRack = rEl.value;
+  if (stEl) camFilterStatus = stEl.value;
+  if (qEl) camSearch = qEl.value;
+
+  const filtered = getFilteredCameras(s);
+  const tbody = document.getElementById('camTableBody');
+  const badge = document.getElementById('camCountBadge');
+  if (tbody) tbody.innerHTML = buildCamRowsHtml(s.id, filtered);
+  if (badge) badge.innerText = `Showing ${filtered.length} / ${(s.cameras || []).length}`;
+}
+
+function clearCamFilters() {
+  camFilterFloor = '';
+  camFilterRack = '';
+  camFilterStatus = '';
+  camSearch = '';
+  render();
+}
+
+function openCamForFloor(floorIdx) {
+  const s = sites.find(x => x.id === activeTab);
+  if (!s || !s.floors[floorIdx]) return;
+  openCamModal('', s.floors[floorIdx].name);
+}
+
+function filterCamByFloorIdx(floorIdx) {
+  const s = sites.find(x => x.id === activeTab);
+  if (!s || !s.floors[floorIdx]) return;
+  camFilterFloor = s.floors[floorIdx].name;
+  camFilterRack = '';
+  camFilterStatus = '';
+  camSearch = '';
+  render();
+  const sec = document.getElementById('camSection');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderTabs() {
+  const tabEl = document.getElementById('siteTabs');
+  let html = `<button class="tab ${activeTab === 'ALL' ? 'active' : ''}" onclick="setTab('ALL')">All Sites <span class="tab-pill">${sites.length}</span></button>`;
+  sites.forEach(s => html += `<button class="tab ${activeTab === s.id ? 'active' : ''}" onclick="setTab('${esc(s.id)}')">${esc(s.name)} <span class="tab-pill">${esc(s.plannedCameras)}</span></button>`);
+  tabEl.innerHTML = html;
+}
+
+function render() {
+  renderTabs();
+  const main = document.getElementById('mainContent');
+
+  if (activeTab === 'ALL') {
+    let tPlanned = 0, tLive = 0, tL2 = 0, tL3 = 0, tIssues = 0, tNocTotal = 0, tNocDone = 0, tCamLogged = 0, tIpSet = 0;
+    sites.forEach(s => {
+      tPlanned += Number(s.plannedCameras || 0);
+      tLive += sumField(s.floors, 'installed');
+      tL2 += sumField(s.floors, 'l2Switch');
+      tL3 += sumField(s.floors, 'l3Switch');
+      tIssues += s.cameras.filter(c => c.status !== 'Completed & Live').length;
+      tCamLogged += s.cameras.length;
+      tIpSet += s.cameras.filter(c => (c.ipv4 && c.ipv4.trim()) || (c.ipv6 && c.ipv6.trim())).length;
+      tNocTotal += (s.noc || []).length;
+      tNocDone += (s.noc || []).filter(n => n.cableStatus === 'Completed' && n.configStatus === 'Configured & Live').length;
+    });
+    const tPct = tPlanned > 0 ? Math.min(100, Math.round((tLive / tPlanned) * 100)) : 0;
+
+    const rows = sites.map(s => {
+      const live = sumField(s.floors, 'installed');
+      const pending = Math.max(0, s.plannedCameras - live);
+      const pct = s.plannedCameras > 0 ? Math.min(100, Math.round((live / s.plannedCameras) * 100)) : 0;
+      const cable = sumField(s.floors, 'cableDone');
+      const l2 = sumField(s.floors, 'l2Switch');
+      const l3 = sumField(s.floors, 'l3Switch');
+      const nocTotal = (s.noc || []).length;
+      const nocDone = (s.noc || []).filter(n => n.cableStatus === 'Completed' && n.configStatus === 'Configured & Live').length;
+      const issues = s.cameras.filter(c => c.status !== 'Completed & Live').length;
+      const ipCount = s.cameras.filter(c => (c.ipv4 && c.ipv4.trim()) || (c.ipv6 && c.ipv6.trim())).length;
+      return `<tr>
+        <td><strong>${esc(s.name)}</strong><br><small style="color:#64748b">${esc(s.city)}</small></td>
+        <td>
+          <strong>${esc(s.plannedCameras)}</strong> / <span style="color:#16a34a; font-weight:700;">${live}</span> / <span style="color:#d97706; font-weight:700;">${pending}</span>
+          <small style="color:#475569; margin-left:4px;">(${pct}%)</small>
+          <div class="prog-track sm"><div class="prog-fill" style="width:${pct}%;"></div></div>
+        </td>
+        <td><span class="badge b-sw">L2: ${l2} | L3: ${l3}</span></td>
+        <td><strong>${cable}m</strong> <small style="color:#64748b">/ ${esc(s.cableTotal)}m</small></td>
+        <td><span class="badge b-noc">NOC: ${nocDone}/${nocTotal}</span></td>
+        <td><span class="badge ${issues > 0 ? 'b-issue' : 'b-live'}">${issues} Issues</span><br><small style="color:#0e7490; font-weight:600;">Logged: ${s.cameras.length} (${ipCount} IP)</small></td>
+        <td>
+          <button class="btn btn-primary btn-sm" onclick="setTab('${esc(s.id)}')">Open</button>
+          <button class="btn btn-warning btn-sm" onclick="openSiteModal('${esc(s.id)}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteSite('${esc(s.id)}')">Del</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    main.innerHTML = `
+      <div class="grid-4">
+        <div class="stat-card gold-top">
+          <div class="stat-head">
+            <div>
+              <div class="label">Total Planned Cameras</div>
+              <div class="val">${tPlanned}</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </div>
+          </div>
+          <div class="sub">Live: <strong>${tLive}</strong> (${tPct}%) &bull; Pending: <strong>${Math.max(0, tPlanned - tLive)}</strong></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${tPct}%;"></div></div>
+        </div>
+        <div class="stat-card purple-top">
+          <div class="stat-head">
+            <div>
+              <div class="label">Total L2 &amp; L3 Switches</div>
+              <div class="val" style="color:#6b21a8">L2: ${tL2} | L3: ${tL3}</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>
+            </div>
+          </div>
+          <div class="sub">Deployed across <strong>${sites.length}</strong> Active Sites</div>
+        </div>
+        <div class="stat-card teal-top">
+          <div class="stat-head">
+            <div>
+              <div class="label">NOC Tasks Completed</div>
+              <div class="val" style="color:#0f766e">${tNocDone}/${tNocTotal}</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="sub">Cabling &amp; Switch Configuration</div>
+        </div>
+        <div class="stat-card red-top">
+          <div class="stat-head">
+            <div>
+              <div class="label">Issues &amp; Logged IPs</div>
+              <div class="val" style="color:#dc2626">${tIssues}</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="sub">Logged Cams: <strong>${tCamLogged}</strong> &bull; With IP: <strong>${tIpSet}</strong></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="sec-num">★</span> All Sites Master Overview</div>
+          <small style="color:#64748b;">Today: ${getTodayDate()}</small>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Site &amp; City</th><th>Plan / Live / Pend</th><th>L2 &amp; L3 Switch</th><th>Cabling</th><th>NOC Status</th><th>Issues / IPs</th><th>Actions</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+      </div>`;
+  } else {
+    const s = sites.find(x => x.id === activeTab);
+    if (!s) { activeTab = 'ALL'; return render(); }
+    const live = sumField(s.floors, 'installed');
+    const pending = Math.max(0, s.plannedCameras - live);
+    const pct = s.plannedCameras > 0 ? Math.min(100, Math.round((live / s.plannedCameras) * 100)) : 0;
+    const cable = sumField(s.floors, 'cableDone');
+    const ipv4Count = (s.cameras || []).filter(c => c.ipv4 && c.ipv4.trim()).length;
+    const ipv6Count = (s.cameras || []).filter(c => c.ipv6 && c.ipv6.trim()).length;
+
+    const floorRows = s.floors.map((f, idx) => {
+      const fCamCount = (s.cameras || []).filter(c => String(c.floor || '').trim().toLowerCase() === String(f.name || '').trim().toLowerCase()).length;
+      return `<tr>
+        <td><strong>${esc(f.name)}</strong><br><small style="color:#64748b">${esc(f.poeNote || '')}</small>${fCamCount ? `<br><span class="badge b-count" onclick="filterCamByFloorIdx(${idx})">${fCamCount} Cam Detail(s)</span>` : ''}</td>
+        <td>${esc(f.date || '-')}</td><td><strong>${esc(f.installedBy || '-')}</strong></td>
+        <td>${esc(f.planned || 0)}/<b style="color:#16a34a">${esc(f.installed || 0)}</b>/<b style="color:#d97706">${Math.max(0, (f.planned || 0) - (f.installed || 0))}</b></td>
+        <td>${esc(f.cableDone || 0)}m</td>
+        <td><b style="color:#6b21a8">${esc(f.l2Switch || 0)}</b></td>
+        <td><b style="color:#1e3a8a">${esc(f.l3Switch || 0)}</b></td>
+        <td>${esc(f.patch1m || 0)}</td><td>${esc(f.patch2m || 0)}</td><td>${esc(f.ioBox || 0)}</td><td>${esc(f.io || 0)}</td>
+        <td>${esc(f.patchPanel || 0)}</td><td>${esc(f.hdmi || 0)}</td><td>${esc(f.hdmiExt || 0)}</td><td>${esc(f.hdmiConv || 0)}</td><td>${esc(f.usbConv || 0)}</td>
+        <td>${esc(f.screen || 0)}</td>
+        <td>
+          <button class="btn btn-primary btn-sm" onclick="openCamForFloor(${idx})">+ Cam</button>
+          <button class="btn btn-warning btn-sm" onclick="openFloorModal(${idx})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteFloor('${esc(s.id)}',${idx})">Del</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const nocRows = (s.noc || []).map((n, idx) => `<tr>
+      <td><strong>${esc(n.task)}</strong><br><small style="color:#64748b">${esc(n.rack || '')}</small></td>
+      <td>${esc(n.date || '-')}</td><td><strong>${esc(n.doneBy || '-')}</strong></td>
+      <td class="wrap-cell">${esc(n.cable || '-')}</td><td class="wrap-cell">${esc(n.config || '-')}</td>
+      <td><span class="badge ${getBadgeClass(n.cableStatus)}" onclick="cycleNoc('${esc(s.id)}',${idx},'cableStatus')">${esc(n.cableStatus)}</span></td>
+      <td><span class="badge ${getBadgeClass(n.configStatus)}" onclick="cycleNoc('${esc(s.id)}',${idx},'configStatus')">${esc(n.configStatus)}</span></td>
+      <td class="wrap-cell">${esc(n.remark || '-')}</td>
+      <td><button class="btn btn-warning btn-sm" onclick="openNocModal(${idx})">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteNoc('${esc(s.id)}',${idx})">Del</button></td>
+    </tr>`).join('');
+
+    const floorOpts = uniqueClean([...s.floors.map(f => f.name), ...(s.cameras || []).map(c => c.floor)]);
+    const rackOpts = uniqueClean([...(s.noc || []).map(n => n.rack), ...(s.cameras || []).map(c => c.rack)]);
+    const filteredCams = getFilteredCameras(s);
+
+    main.innerHTML = `<div class="panel">
+      <div class="site-hero-band">
+        <div>
+          <div class="site-hero-title">${esc(s.name)}</div>
+          <div class="site-hero-meta">${esc(s.city)} &bull; NVR: <strong>${esc(s.nvr)}</strong> &bull; ${esc(s.poe)}</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-warning btn-sm" onclick="openSiteModal('${esc(s.id)}')">Edit Site</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteSite('${esc(s.id)}')">Delete Site</button>
+          <button class="btn btn-success btn-sm" onclick="downloadSingleSiteHTML('${esc(s.id)}')">Site File (.html)</button>
+          <button class="btn btn-dark btn-sm" onclick="exportSingleSiteCSV('${esc(s.id)}')">Site Excel (.csv)</button>
+        </div>
+      </div>
+
+      <div class="infra-box">
+        <div class="infra-item">
+          <span>Cameras (Plan / Live / Pend)</span>
+          <strong>${esc(s.plannedCameras)} / ${live} / ${pending} (${pct}%)</strong>
+          <div class="prog-track" style="margin-top:6px;"><div class="prog-fill" style="width:${pct}%;"></div></div>
+        </div>
+        <div class="infra-item"><span>Cabling Progress</span><strong>${cable}m / ${esc(s.cableTotal)}m</strong></div>
+        <div class="infra-item"><span>NVR System</span><strong>${esc(s.nvr)}</strong></div>
+        <div class="infra-item"><span>NOC &amp; Switches</span><strong>${esc(s.poe)}</strong></div>
+      </div>
+
+      <div class="mat-summary">
+        <span class="mat-pill sw-pill">L2 Switch: ${sumField(s.floors,'l2Switch')}</span>
+        <span class="mat-pill sw-pill">L3 Switch: ${sumField(s.floors,'l3Switch')}</span>
+        <span class="mat-pill ip-pill">Logged Cams: ${(s.cameras || []).length} (IPv4: ${ipv4Count} | IPv6: ${ipv6Count})</span>
+        <span class="mat-pill">1m Patch: ${sumField(s.floors,'patch1m')}</span>
+        <span class="mat-pill">2m Patch: ${sumField(s.floors,'patch2m')}</span>
+        <span class="mat-pill">IO Box: ${sumField(s.floors,'ioBox')}</span>
+        <span class="mat-pill">IO: ${sumField(s.floors,'io')}</span>
+        <span class="mat-pill">Patch Panel: ${sumField(s.floors,'patchPanel')}</span>
+        <span class="mat-pill">HDMI: ${sumField(s.floors,'hdmi')}</span>
+        <span class="mat-pill">HDMI Ext: ${sumField(s.floors,'hdmiExt')}</span>
+        <span class="mat-pill">HDMI Conv: ${sumField(s.floors,'hdmiConv')}</span>
+        <span class="mat-pill">USB Conv: ${sumField(s.floors,'usbConv')}</span>
+        <span class="mat-pill">Screen: ${sumField(s.floors,'screen')}</span>
+      </div>
+
+      <div class="panel-header">
+        <div class="panel-title"><span class="sec-num">1</span> Floor-Wise L2/L3 Switch, Material &amp; Daily Work</div>
+        <button class="btn btn-primary btn-sm" onclick="openFloorModal()">+ Add Floor</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Floor / Switch Note</th><th>Date</th><th>By</th><th>Cam(P/L/P)</th><th>Cable</th><th>L2 SW</th><th>L3 SW</th><th>1m</th><th>2m</th><th>IOB</th><th>IO</th><th>PP</th><th>HDMI</th><th>H-Ext</th><th>H-Conv</th><th>USB-C</th><th>Scr</th><th>Act</th></tr></thead>
+        <tbody>${floorRows || '<tr><td colspan="18" style="text-align:center;color:#64748b;padding:14px;">No floors added</td></tr>'}</tbody>
+      </table></div>
+
+      <div class="panel-header" style="margin-top:22px;">
+        <div class="panel-title" style="color:#5b21b6;"><span class="sec-num purple">2</span> NOC Cabling &amp; Configuration</div>
+        <button class="btn btn-purple btn-sm" onclick="openNocModal()">+ Add NOC Task</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Task / Rack</th><th>Date</th><th>By</th><th>Cabling</th><th>Config (IP/VLAN/Port)</th><th>Cable Status</th><th>Config Status</th><th>Remark</th><th>Act</th></tr></thead>
+        <tbody>${nocRows || '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:14px;">No NOC tasks added</td></tr>'}</tbody>
+      </table></div>
+
+      <div class="panel-header" id="camSection" style="margin-top:22px;">
+        <div class="panel-title"><span class="sec-num">3</span> Floor-Wise Camera Details (IPv4 / IPv6 / Name / Room / Rack) &amp; Issues</div>
+        <div class="btn-group">
+          <button class="btn btn-teal btn-sm" onclick="copySiteCameras('${esc(s.id)}')">Copy Cam List</button>
+          <button class="btn btn-primary btn-sm" onclick="openCamModal()">+ Add Camera</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <select id="camFilterFloor" onchange="updateCamFilter()">
+          <option value="">All Floors</option>
+          ${floorOpts.map(f => `<option value="${esc(f)}" ${camFilterFloor.toLowerCase() === f.toLowerCase() ? 'selected' : ''}>${esc(f)}</option>`).join('')}
+        </select>
+        <select id="camFilterRack" onchange="updateCamFilter()">
+          <option value="">All Racks</option>
+          ${rackOpts.map(r => `<option value="${esc(r)}" ${camFilterRack.toLowerCase() === r.toLowerCase() ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+          <option value="__NONE__" ${camFilterRack === '__NONE__' ? 'selected' : ''}>Rack Not Set</option>
+        </select>
+        <select id="camFilterStatus" onchange="updateCamFilter()">
+          <option value="">All Status</option>
+          ${['Completed & Live','Installed with Issue','Cabling Done','Not Started'].map(st => `<option value="${esc(st)}" ${camFilterStatus === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+        </select>
+        <input type="text" id="camSearchInput" value="${esc(camSearch)}" placeholder="Search ID, Name, Room, Rack, IPv4, IPv6..." oninput="updateCamFilter()">
+        <span class="badge b-sw" id="camCountBadge" style="cursor:default;">Showing ${filteredCams.length} / ${(s.cameras || []).length}</span>
+        <button class="btn btn-dark btn-sm" onclick="clearCamFilters()">Clear</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID &amp; Name</th><th>Floor &amp; Room</th><th>Rack &amp; Port</th><th>IPv4 / IPv6 / MAC</th><th>Date / By</th><th>Cable</th><th>Status</th><th>Issue / Detail</th><th>Act</th></tr></thead>
+        <tbody id="camTableBody">${buildCamRowsHtml(s.id, filteredCams)}</tbody>
+      </table></div>
+    </div>`;
+  }
+}
+
+/* Status Toggles */
+function cycleCam(siteId, idx) {
+  const ord = ['Not Started','Cabling Done','Installed with Issue','Completed & Live'];
+  const c = sites.find(x => x.id === siteId).cameras[idx];
+  c.status = ord[(ord.indexOf(c.status)+1)%ord.length]; c.date = getTodayDate(); saveState();
+}
+function cycleNoc(siteId, idx, field) {
+  const ord = field === 'cableStatus' ? ['Pending','In Progress','Completed'] : ['Pending','In Progress','Configured & Live'];
+  const n = sites.find(x => x.id === siteId).noc[idx];
+  n[field] = ord[(ord.indexOf(n[field])+1)%ord.length]; n.date = getTodayDate(); saveState();
+}
+
+/* Modals */
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function openSiteModal(siteId='') {
+  document.getElementById('editSiteId').value = siteId;
+  if (siteId) {
+    const s = sites.find(x => x.id === siteId);
+    document.getElementById('siteModalTitle').innerText = 'Edit Site';
+    document.getElementById('sName').value = s.name;
+    document.getElementById('sCity').value = s.city;
+    document.getElementById('sPlanned').value = s.plannedCameras;
+    document.getElementById('sCableTotal').value = s.cableTotal;
+    document.getElementById('sNvr').value = s.nvr;
+    document.getElementById('sPoe').value = s.poe;
+  } else {
+    document.getElementById('siteModalTitle').innerText = 'Add New Site';
+    document.getElementById('sName').value = '';
+    document.getElementById('sCity').value = '';
+    document.getElementById('sPlanned').value = 16;
+    document.getElementById('sCableTotal').value = 1000;
+    document.getElementById('sNvr').value = '32-Ch NVR';
+    document.getElementById('sPoe').value = '2x L2 Switch + 1x L3 Switch';
+  }
+  openModal('siteModal');
+}
+function saveSite() {
+  const editId = document.getElementById('editSiteId').value;
+  const name = document.getElementById('sName').value.trim();
+  if (!name) return alert('Site Name zaroori hai!');
+  const p = {
+    name,
+    city: document.getElementById('sCity').value.trim(),
+    plannedCameras: Number(document.getElementById('sPlanned').value) || 0,
+    cableTotal: Number(document.getElementById('sCableTotal').value) || 0,
+    nvr: document.getElementById('sNvr').value.trim(),
+    poe: document.getElementById('sPoe').value.trim()
+  };
+  if (editId) Object.assign(sites.find(x => x.id === editId), p);
+  else {
+    const id = 'site-' + Date.now();
+    sites.push({ id, ...p, floors: [{ name:'Ground Floor', date:getTodayDate(), installedBy:'', planned:p.plannedCameras, installed:0, cableDone:0, l2Switch:1, l3Switch:0, patch1m:0, patch2m:0, ioBox:0, io:0, patchPanel:0, hdmi:0, hdmiExt:0, hdmiConv:0, usbConv:0, screen:0, poeNote:'' }], cameras:[], noc:[] });
+    activeTab = id;
+  }
+  closeModal('siteModal'); saveState();
+}
+function deleteSite(id) {
+  if (confirm('Delete this site?')) { sites = sites.filter(x => x.id !== id); if (activeTab === id) activeTab = 'ALL'; saveState(); }
+}
+
+function openFloorModal(idx='') {
+  document.getElementById('editFloorIdx').value = idx;
+  const s = sites.find(x => x.id === activeTab);
+  if (idx !== '') {
+    const f = s.floors[idx];
+    document.getElementById('fName').value = f.name;
+    document.getElementById('fDate').value = f.date || getTodayDate();
+    document.getElementById('fInstalledBy').value = f.installedBy || '';
+    document.getElementById('fPlanned').value = f.planned || 0;
+    document.getElementById('fInstalled').value = f.installed || 0;
+    document.getElementById('fCableDone').value = f.cableDone || 0;
+    document.getElementById('fL2Switch').value = f.l2Switch || 0;
+    document.getElementById('fL3Switch').value = f.l3Switch || 0;
+    document.getElementById('fPatch1m').value = f.patch1m || 0;
+    document.getElementById('fPatch2m').value = f.patch2m || 0;
+    document.getElementById('fIoBox').value = f.ioBox || 0;
+    document.getElementById('fIo').value = f.io || 0;
+    document.getElementById('fPatchPanel').value = f.patchPanel || 0;
+    document.getElementById('fHdmi').value = f.hdmi || 0;
+    document.getElementById('fHdmiExt').value = f.hdmiExt || 0;
+    document.getElementById('fHdmiConv').value = f.hdmiConv || 0;
+    document.getElementById('fUsbConv').value = f.usbConv || 0;
+    document.getElementById('fScreen').value = f.screen || 0;
+    document.getElementById('fPoeNote').value = f.poeNote || '';
+  } else {
+    document.getElementById('fName').value = '';
+    document.getElementById('fDate').value = getTodayDate();
+    document.getElementById('fInstalledBy').value = '';
+    document.getElementById('fPoeNote').value = '';
+    ['fPlanned','fInstalled','fCableDone','fL2Switch','fL3Switch','fPatch1m','fPatch2m','fIoBox','fIo','fPatchPanel','fHdmi','fHdmiExt','fHdmiConv','fUsbConv','fScreen'].forEach(i => document.getElementById(i).value = 0);
+  }
+  openModal('floorModal');
+}
+function saveFloor() {
+  const s = sites.find(x => x.id === activeTab);
+  const name = document.getElementById('fName').value.trim();
+  if (!name) return alert('Floor Name zaroori hai!');
+  const d = {
+    name,
+    date: document.getElementById('fDate').value || getTodayDate(),
+    installedBy: document.getElementById('fInstalledBy').value.trim() || '-',
+    planned: +document.getElementById('fPlanned').value || 0,
+    installed: +document.getElementById('fInstalled').value || 0,
+    cableDone: +document.getElementById('fCableDone').value || 0,
+    l2Switch: +document.getElementById('fL2Switch').value || 0,
+    l3Switch: +document.getElementById('fL3Switch').value || 0,
+    patch1m: +document.getElementById('fPatch1m').value || 0,
+    patch2m: +document.getElementById('fPatch2m').value || 0,
+    ioBox: +document.getElementById('fIoBox').value || 0,
+    io: +document.getElementById('fIo').value || 0,
+    patchPanel: +document.getElementById('fPatchPanel').value || 0,
+    hdmi: +document.getElementById('fHdmi').value || 0,
+    hdmiExt: +document.getElementById('fHdmiExt').value || 0,
+    hdmiConv: +document.getElementById('fHdmiConv').value || 0,
+    usbConv: +document.getElementById('fUsbConv').value || 0,
+    screen: +document.getElementById('fScreen').value || 0,
+    poeNote: document.getElementById('fPoeNote').value.trim()
+  };
+  const idx = document.getElementById('editFloorIdx').value;
+  if (idx !== '') s.floors[+idx] = d; else s.floors.push(d);
+  closeModal('floorModal'); saveState();
+}
+function deleteFloor(siteId, idx) { if (confirm('Delete floor?')) { sites.find(x => x.id === siteId).floors.splice(idx, 1); saveState(); } }
+
+function openNocModal(idx='') {
+  document.getElementById('editNocIdx').value = idx;
+  const s = sites.find(x => x.id === activeTab);
+  if (idx !== '') {
+    const n = s.noc[idx];
+    document.getElementById('nTask').value = n.task;
+    document.getElementById('nDate').value = n.date || getTodayDate();
+    document.getElementById('nDoneBy').value = n.doneBy || '';
+    document.getElementById('nRack').value = n.rack || '';
+    document.getElementById('nCable').value = n.cable || '';
+    document.getElementById('nConfig').value = n.config || '';
+    document.getElementById('nCableStatus').value = n.cableStatus;
+    document.getElementById('nConfigStatus').value = n.configStatus;
+    document.getElementById('nRemark').value = n.remark || '';
+  } else {
+    ['nTask','nDoneBy','nRack','nCable','nConfig','nRemark'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('nDate').value = getTodayDate();
+    document.getElementById('nCableStatus').value = 'Completed';
+    document.getElementById('nConfigStatus').value = 'Configured & Live';
+  }
+  openModal('nocModal');
+}
+function saveNoc() {
+  const s = sites.find(x => x.id === activeTab); if (!s.noc) s.noc = [];
+  const task = document.getElementById('nTask').value.trim();
+  if (!task) return alert('NOC Task zaroori hai!');
+  const d = {
+    task,
+    date: document.getElementById('nDate').value || getTodayDate(),
+    doneBy: document.getElementById('nDoneBy').value.trim() || '-',
+    rack: document.getElementById('nRack').value.trim(),
+    cable: document.getElementById('nCable').value.trim(),
+    config: document.getElementById('nConfig').value.trim(),
+    cableStatus: document.getElementById('nCableStatus').value,
+    configStatus: document.getElementById('nConfigStatus').value,
+    remark: document.getElementById('nRemark').value.trim()
+  };
+  const idx = document.getElementById('editNocIdx').value;
+  if (idx !== '') s.noc[+idx] = d; else s.noc.push(d);
+  closeModal('nocModal'); saveState();
+}
+function deleteNoc(siteId, idx) { if (confirm('Delete NOC entry?')) { sites.find(x => x.id === siteId).noc.splice(idx, 1); saveState(); } }
+
+function openCamModal(idx='', prefillFloor='') {
+  const isEdit = idx !== '' && idx !== null && idx !== undefined;
+  document.getElementById('editCamIdx').value = isEdit ? String(idx) : '';
+  const s = sites.find(x => x.id === activeTab);
+
+  const floors = uniqueClean([...s.floors.map(f => f.name), ...(s.cameras || []).map(c => c.floor)]);
+  const racks = uniqueClean([...(s.noc || []).map(n => n.rack), ...(s.cameras || []).map(c => c.rack)]);
+  document.getElementById('floorList').innerHTML = floors.map(f => `<option value="${esc(f)}">`).join('');
+  document.getElementById('rackList').innerHTML = racks.map(r => `<option value="${esc(r)}">`).join('');
+
+  if (isEdit) {
+    const c = s.cameras[idx];
+    document.getElementById('camModalTitle').innerText = 'Edit Camera Details';
+    document.getElementById('cId').value = c.id || '';
+    document.getElementById('cName').value = c.name || '';
+    document.getElementById('cFloor').value = c.floor || '';
+    document.getElementById('cRoom').value = c.room || '';
+    document.getElementById('cRack').value = c.rack || '';
+    document.getElementById('cIpv4').value = c.ipv4 || '';
+    document.getElementById('cIpv6').value = c.ipv6 || '';
+    document.getElementById('cMac').value = c.mac || '';
+    document.getElementById('cDate').value = c.date || getTodayDate();
+    document.getElementById('cInstalledBy').value = c.installedBy || '';
+    document.getElementById('cType').value = c.type || 'IP Bullet Camera';
+    document.getElementById('cPort').value = c.port || '';
+    document.getElementById('cStatus').value = c.status || 'Completed & Live';
+    document.getElementById('cCable').value = c.cable || 0;
+    document.getElementById('cIssue').value = c.issue || '';
+  } else {
+    document.getElementById('camModalTitle').innerText = 'Add New Floor Camera (IPv4, IPv6, Room & Rack)';
+    ['cId','cName','cRoom','cRack','cIpv4','cIpv6','cMac','cInstalledBy','cPort','cIssue'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('cFloor').value = prefillFloor || camFilterFloor || '';
+    document.getElementById('cDate').value = getTodayDate();
+    document.getElementById('cType').value = 'IP Bullet Camera';
+    document.getElementById('cCable').value = 40;
+    document.getElementById('cStatus').value = 'Completed & Live';
+  }
+  openModal('camModal');
+}
+
+function saveCamera() {
+  const s = sites.find(x => x.id === activeTab);
+  const id = document.getElementById('cId').value.trim();
+  if (!id) return alert('Camera ID zaroori hai!');
+
+  const ipv4 = document.getElementById('cIpv4').value.trim();
+  const ipv6 = document.getElementById('cIpv6').value.trim();
+  if (!isIgnoredNetVal(ipv4) && !isValidIpv4(ipv4)) {
+    if (!confirm(`IPv4 format check karein: "${ipv4}". Fir bhi save karna hai?`)) return;
+  }
+  if (!isIgnoredNetVal(ipv6) && !isValidIpv6(ipv6)) {
+    if (!confirm(`IPv6 format check karein: "${ipv6}". Fir bhi save karna hai?`)) return;
+  }
+
+  const d = {
+    id,
+    name: document.getElementById('cName').value.trim(),
+    floor: document.getElementById('cFloor').value.trim() || '-',
+    room: document.getElementById('cRoom').value.trim(),
+    rack: document.getElementById('cRack').value.trim(),
+    ipv4,
+    ipv6,
+    mac: document.getElementById('cMac').value.trim(),
+    date: document.getElementById('cDate').value || getTodayDate(),
+    installedBy: document.getElementById('cInstalledBy').value.trim() || '-',
+    type: document.getElementById('cType').value,
+    port: document.getElementById('cPort').value.trim() || '-',
+    status: document.getElementById('cStatus').value,
+    cable: +document.getElementById('cCable').value || 0,
+    issue: document.getElementById('cIssue').value.trim()
+  };
+
+  const editIdx = document.getElementById('editCamIdx').value;
+  if (editIdx !== '') s.cameras[+editIdx] = d; else s.cameras.push(d);
+  closeModal('camModal'); saveState();
+}
+
+function deleteCam(siteId, idx) {
+  if (!confirm('Is camera record ko delete karna hai?')) return;
+  sites.find(x => x.id === siteId).cameras.splice(idx, 1);
+  saveState();
+}
+
+/* ================= COPY & EXPORTS ================= */
+function copyText(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => alert(successMsg)).catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); alert(successMsg); }
+  catch { alert('Copy failed. Please copy manually.'); }
+  document.body.removeChild(ta);
+}
+
+function formatCamLine(c) {
+  const parts = [
+    `${c.id}${c.name ? ' (' + c.name + ')' : ''}`,
+    `Floor: ${c.floor || '-'}${c.room ? ' / Room: ' + c.room : ''}`,
+    c.rack ? `Rack: ${c.rack}` : '',
+    c.port ? `Port: ${c.port}` : '',
+    c.ipv4 ? `IPv4: ${c.ipv4}` : '',
+    c.ipv6 ? `IPv6: ${c.ipv6}` : '',
+    c.mac ? `MAC: ${c.mac}` : '',
+    `Status: ${c.status}`,
+    c.issue ? `Note: ${c.issue}` : ''
+  ].filter(Boolean);
+  return parts.join(' | ');
+}
+
+function copySiteCameras(siteId) {
+  const s = sites.find(x => x.id === siteId);
+  if (!s) return;
+  const list = getFilteredCameras(s).map(x => x.c);
+  if (!list.length) return alert('Is filter mein koi camera nahi hai.');
+  let msg = `*SUREKSHA VISION — ${s.name} CAMERA LIST (${getTodayDate()})*\n\n`;
+  list.forEach((c, i) => { msg += `${i + 1}. ${formatCamLine(c)}\n`; });
+  copyText(msg, `${list.length} camera details copied!`);
+}
+
+function copyWhatsAppReport() {
+  let msg = `*SUREKSHA VISION — CCTV & NOC REPORT (${getTodayDate()})*\n\n`;
+  sites.forEach(s => {
+    msg += `*${s.name}* (${s.city})\n• Cam: ${sumField(s.floors,'installed')}/${s.plannedCameras} Live | Cable: ${sumField(s.floors,'cableDone')}m/${s.cableTotal}m\n`;
+    msg += `• Switches: L2 (${sumField(s.floors,'l2Switch')}) | L3 (${sumField(s.floors,'l3Switch')})\n`;
+    s.floors.forEach(f => {
+      if ((f.l2Switch||0) > 0 || (f.l3Switch||0) > 0) msg += `  - ${f.name}: L2=${f.l2Switch||0}, L3=${f.l3Switch||0}\n`;
+    });
+    if ((s.noc||[]).length) {
+      msg += `• NOC:\n`;
+      s.noc.forEach(n => msg += `  - [${n.date}] ${n.task} (${n.doneBy}): Cable ${n.cableStatus}, Config ${n.configStatus}\n`);
+    }
+    if ((s.cameras||[]).length) {
+      msg += `• Cameras (${s.cameras.length}):\n`;
+      s.cameras.forEach(c => msg += `  - ${formatCamLine(c)}\n`);
+    }
+    msg += `\n`;
+  });
+  copyText(msg, 'WhatsApp Report copied!');
+}
+
+function exportAllCSV() {
+  let csv = 'Section,Site,Task/Floor/Cam ID,Camera Name,Room/Area,Rack,IPv4,IPv6,MAC,Date,Done By,Details/Floor,Cabling,L2 Switch,L3 Switch,Config/Material/Port,Status,Remark\n';
+  sites.forEach(s => {
+    s.floors.forEach(f => {
+      csv += [
+        'FLOOR', s.name, f.name, '', '', f.poeNote || '', '', '', '', f.date, f.installedBy,
+        `P:${f.planned} L:${f.installed}`, `${f.cableDone}m`, f.l2Switch||0, f.l3Switch||0,
+        `1m:${f.patch1m} 2m:${f.patch2m} IOB:${f.ioBox} IO:${f.io} PP:${f.patchPanel} HDMI:${f.hdmi} Ext:${f.hdmiExt} HConv:${f.hdmiConv} UConv:${f.usbConv} Scr:${f.screen}`,
+        'Active', f.poeNote || ''
+      ].map(csvEsc).join(',') + '\n';
+    });
+    (s.noc||[]).forEach(n => {
+      csv += [
+        'NOC', s.name, n.task, '', '', n.rack || '', '', '', '', n.date, n.doneBy,
+        n.rack || '', n.cable, '-', '-', n.config, `Cable:${n.cableStatus}/Config:${n.configStatus}`, n.remark || ''
+      ].map(csvEsc).join(',') + '\n';
+    });
+    (s.cameras||[]).forEach(c => {
+      csv += [
+        'CAM', s.name, c.id, c.name || '', c.room || '', c.rack || '', c.ipv4 || '', c.ipv6 || '', c.mac || '',
+        c.date, c.installedBy, `${c.floor || ''} (${c.type || ''})`, `${c.cable}m`, '-', '-', c.port, c.status, c.issue || ''
+      ].map(csvEsc).join(',') + '\n';
+    });
+  });
+  downloadBlob(csv, `SurekshaVision_CCTV_Master_${getTodayDate()}.csv`, 'text/csv');
+}
+
+function exportSingleSiteCSV(siteId) {
+  const s = sites.find(x => x.id === siteId);
+  let csv = 'Section,Task/Floor/Cam ID,Camera Name,Room/Area,Rack,IPv4,IPv6,MAC,Date,Done By,Location/Floor,Cabling,L2 Switch,L3 Switch,Config/Material/Port,Status,Remark\n';
+  s.floors.forEach(f => {
+    csv += [
+      'FLOOR', f.name, '', '', f.poeNote || '', '', '', '', f.date, f.installedBy,
+      `P:${f.planned} L:${f.installed}`, `${f.cableDone}m`, f.l2Switch||0, f.l3Switch||0,
+      `1m:${f.patch1m} 2m:${f.patch2m} IOB:${f.ioBox} IO:${f.io} PP:${f.patchPanel} HDMI:${f.hdmi} Ext:${f.hdmiExt} HConv:${f.hdmiConv} UConv:${f.usbConv} Scr:${f.screen}`,
+      'Active', f.poeNote || ''
+    ].map(csvEsc).join(',') + '\n';
+  });
+  (s.noc||[]).forEach(n => {
+    csv += [
+      'NOC', n.task, '', '', n.rack || '', '', '', '', n.date, n.doneBy,
+      n.rack || '', n.cable, '-', '-', n.config, `Cable:${n.cableStatus}/Config:${n.configStatus}`, n.remark || ''
+    ].map(csvEsc).join(',') + '\n';
+  });
+  (s.cameras||[]).forEach(c => {
+    csv += [
+      'CAM', c.id, c.name || '', c.room || '', c.rack || '', c.ipv4 || '', c.ipv6 || '', c.mac || '',
+      c.date, c.installedBy, `${c.floor || ''} (${c.type || ''})`, `${c.cable}m`, '-', '-', c.port, c.status, c.issue || ''
+    ].map(csvEsc).join(',') + '\n';
+  });
+  downloadBlob(csv, `${s.name.replace(/[^a-z0-9]/gi,'_')}_${getTodayDate()}.csv`, 'text/csv');
+}
+
+function downloadSingleSiteHTML(siteId) {
+  const s = sites.find(x => x.id === siteId);
+  const htmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>SUREKSHA VISION - ${esc(s.name)}</title><style>body{font-family:'Segoe UI',sans-serif;padding:20px;color:#0f172a}.hdr{background:linear-gradient(135deg,#07122a,#1e3a8a);color:#fff;padding:16px 20px;border-radius:10px;border-bottom:3px solid #d4af37;margin-bottom:16px}.brand{color:#f5d061;font-size:11px;font-weight:800;letter-spacing:2px}h2{margin:4px 0}table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:11.5px}th,td{border:1px solid #cbd5e1;padding:6px;text-align:left;vertical-align:top}th{background:#0f2350;color:#fff}.mono{font-family:Consolas,monospace;font-size:10.5px}</style></head><body><div class="hdr"><div class="brand">SUREKSHA VISION</div><h2>${esc(s.name)} (${esc(s.city)})</h2><div style="font-size:12px;color:#cbd5e1">Date: ${getTodayDate()} | NVR: ${esc(s.nvr)} | Total L2: ${sumField(s.floors,'l2Switch')} | Total L3: ${sumField(s.floors,'l3Switch')}</div></div><h3>1. Floor-Wise L2/L3 Switch &amp; Material</h3><table><tr><th>Floor</th><th>Date</th><th>By</th><th>P/L</th><th>Cable</th><th>L2 SW</th><th>L3 SW</th><th>1m</th><th>2m</th><th>IOB</th><th>IO</th><th>PP</th><th>HDMI</th><th>Ext</th><th>HConv</th><th>UConv</th><th>Scr</th></tr>${s.floors.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(f.date)}</td><td>${esc(f.installedBy)}</td><td>${esc(f.planned)}/${esc(f.installed)}</td><td>${esc(f.cableDone)}m</td><td>${esc(f.l2Switch||0)}</td><td>${esc(f.l3Switch||0)}</td><td>${esc(f.patch1m)}</td><td>${esc(f.patch2m)}</td><td>${esc(f.ioBox)}</td><td>${esc(f.io)}</td><td>${esc(f.patchPanel)}</td><td>${esc(f.hdmi)}</td><td>${esc(f.hdmiExt)}</td><td>${esc(f.hdmiConv)}</td><td>${esc(f.usbConv)}</td><td>${esc(f.screen)}</td></tr>`).join('')}</table><h3>2. NOC Cabling &amp; Config</h3><table><tr><th>Task</th><th>Date</th><th>By</th><th>Rack</th><th>Cable</th><th>Config</th><th>Cable St</th><th>Config St</th><th>Remark</th></tr>${(s.noc||[]).map(n=>`<tr><td>${esc(n.task)}</td><td>${esc(n.date)}</td><td>${esc(n.doneBy)}</td><td>${esc(n.rack)}</td><td>${esc(n.cable)}</td><td>${esc(n.config)}</td><td>${esc(n.cableStatus)}</td><td>${esc(n.configStatus)}</td><td>${esc(n.remark)}</td></tr>`).join('')}</table><h3>3. Floor-Wise Camera Details (IPv4 / IPv6 / Name / Room / Rack) &amp; Issues</h3><table><tr><th>ID</th><th>Camera Name</th><th>Floor</th><th>Room</th><th>Rack</th><th>Port / Type</th><th>IPv4</th><th>IPv6</th><th>MAC</th><th>Date</th><th>By</th><th>Cable</th><th>Status</th><th>Issue / Detail</th></tr>${(s.cameras||[]).map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.name||'-')}</td><td>${esc(c.floor||'-')}</td><td>${esc(c.room||'-')}</td><td>${esc(c.rack||'-')}</td><td>${esc(c.port||'-')} (${esc(c.type||'-')})</td><td class="mono">${esc(c.ipv4||'-')}</td><td class="mono">${esc(c.ipv6||'-')}</td><td class="mono">${esc(c.mac||'-')}</td><td>${esc(c.date||'-')}</td><td>${esc(c.installedBy||'-')}</td><td>${esc(c.cable||0)}m</td><td>${esc(c.status)}</td><td>${esc(c.issue||'-')}</td></tr>`).join('')}</table></body></html>`;
+  downloadBlob(htmlDoc, `${s.name.replace(/[^a-z0-9]/gi,'_')}_Report.html`, 'text/html');
+}
+
+function downloadBlob(content, filename, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+</script>
+</body>
+</html>
